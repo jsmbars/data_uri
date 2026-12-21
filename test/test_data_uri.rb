@@ -14,16 +14,16 @@ describe URI::Data do
       end
   
       it "should parse as a URI::Data object" do
-        @uri.class.must_equal URI::Data
+        _(@uri.class).must_equal URI::Data
       end
   
       it "should have a content_type of image/gif" do
-        @uri.content_type.must_equal 'image/gif'
+        _(@uri.content_type).must_equal 'image/gif'
       end
   
       it "should have data" do
         require 'base64'
-        @uri.data.must_equal Base64.decode64(@base64)
+        _(@uri.data).must_equal Base64.decode64(@base64)
       end
   
     end
@@ -35,15 +35,15 @@ describe URI::Data do
       end
   
       it "should parse as a URI::Data object" do
-        @uri.class.must_equal URI::Data
+        _(@uri.class).must_equal URI::Data
       end
   
       it "should have a content_type of text/plain" do
-        @uri.content_type.must_equal 'text/plain'
+        _(@uri.content_type).must_equal 'text/plain'
       end
       
       it "should have data" do
-        @uri.data.must_equal 'A brief note'
+        _(@uri.data).must_equal 'A brief note'
       end
   
     end
@@ -55,15 +55,15 @@ describe URI::Data do
       end
   
       it "should parse as a URI::Data object" do
-        @uri.class.must_equal URI::Data
+        _(@uri.class).must_equal URI::Data
       end
   
       it "should have a content_type of text/html" do
-        @uri.content_type.must_equal 'text/html'
+        _(@uri.content_type).must_equal 'text/html'
       end
       
       it "should have data" do
-        @uri.data.must_equal "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head><title>Embedded Window</title></head>\r\n<body><h1>42</h1></body>\n</html>\n\r\n"
+        _(@uri.data).must_equal "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head><title>Embedded Window</title></head>\r\n<body><h1>42</h1></body>\n</html>\n\r\n"
       end
   
     end
@@ -80,7 +80,7 @@ describe URI::Data do
           uri = URI.parse(@raw)
           refute_equal uri.data, @data
         else
-          proc { URI.parse(@raw) }.must_raise(URI::InvalidURIError)
+          _(proc { URI.parse(@raw) }).must_raise(URI::InvalidURIError)
         end
       end
 
@@ -93,8 +93,8 @@ describe URI::Data do
 
     describe "an invalid data URI" do
       it "should raise an error" do
-        proc { URI::Data.new("This is not a data URI") }.must_raise(URI::InvalidURIError)
-        proc { URI::Data.new("data:Neither this") }.must_raise(URI::InvalidURIError)
+        _(proc { URI::Data.new("This is not a data URI") }).must_raise(URI::InvalidURIError)
+        _(proc { URI::Data.new("data:Neither this") }).must_raise(URI::InvalidURIError)
       end
     end
 
@@ -108,7 +108,7 @@ describe URI::Data do
 
     it "given data and an explicit content_type" do
       uri = URI::Data.build(:content_type => 'image/gif', :data => StringIO.new(@data))
-      uri.to_s.must_equal 'data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw=='
+      _(uri.to_s).must_equal 'data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw=='
     end
 
     it "given data with an implicit content_type" do
@@ -116,13 +116,13 @@ describe URI::Data do
       (class << io; self; end).instance_eval { attr_accessor :content_type }
       io.content_type = 'image/gif'
       uri = URI::Data.build(:data => io)
-      uri.to_s.must_equal 'data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw=='
+      _(uri.to_s).must_equal 'data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw=='
     end
 
     it "given data and no content_type" do
       io = StringIO.new("foobar")
       uri = URI::Data.build(:data => io)
-      uri.to_s.must_equal 'data:;base64,Zm9vYmFy'
+      _(uri.to_s).must_equal 'data:;base64,Zm9vYmFy'
     end
 
   end
